@@ -62,3 +62,4 @@ class ChatConsumer(AsyncWebsocketConsumer):
             'sender': msg.sender.username,
             'timestamp': msg.timestamp.strftime('%H:%M'),
         }
+    
