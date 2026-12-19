@@ -1,5 +1,5 @@
-export const API_BASE_URL = 'http://localhost:8000/api';
-export const WS_BASE_URL = 'ws://localhost:8000/ws/chat';
+export const API_BASE_URL = 'http://localhost:8080/api';
+export const WS_BASE_URL = 'ws://localhost:8080/ws/chat';
 
 export async function apiRequest(endpoint, options = {}, token = null) {
   const headers = {

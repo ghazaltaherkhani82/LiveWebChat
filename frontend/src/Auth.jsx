@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { apiRequest } from './api';
 
-export default function Auth({ onAuthSuccess }) {
+export default function Auth({ onAuthSuccess, theme, onToggleTheme }) {
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -33,11 +33,22 @@ export default function Auth({ onAuthSuccess }) {
 
   return (
     <div className="auth-container">
+      <button
+        type="button"
+        className="theme-toggle-floating"
+        onClick={onToggleTheme}
+        title={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'}
+      >
+        {theme === 'dark' ? '☀️ روشن' : '🌙 تاریک'}
+      </button>
+
       <div className="auth-card">
         <div className="auth-header">
-          <div className="auth-logo">💬</div>
-          <h1>LiveWebChat</h1>
-          <p>{isLogin ? 'وارد حساب کاربری خود شوید' : 'یک حساب کاربری جدید بسازید'}</p>
+          <div className="brand-badge">
+            <span className="brand-icon">N</span>
+          </div>
+          <h1>NUGIN chat</h1>
+          <p>{isLogin ? 'خوش آمدید! وارد حساب خود شوید' : 'ساخت حساب کاربری جدید در NUGIN chat'}</p>
         </div>
 
         <div className="auth-tabs">
@@ -89,7 +100,7 @@ export default function Auth({ onAuthSuccess }) {
           {error && <div className="error-message">{error}</div>}
 
           <button type="submit" className="btn-primary" disabled={loading}>
-            {loading ? 'لطفاً صبر کنید...' : isLogin ? 'ورود به چت' : 'ثبت‌نام و ورود'}
+            {loading ? 'لطفاً صبر کنید...' : isLogin ? 'ورود به NUGIN chat' : 'ثبت‌نام و شروع گفتگو'}
           </button>
         </form>
       </div>
